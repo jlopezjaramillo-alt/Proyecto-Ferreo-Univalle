@@ -3,21 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Proyecto universitario</title>
-  <meta name="description" content="Presentación interactiva del proyecto, fase por fase.">
-  <meta name="theme-color" content="#f3efe6">
+  <title>Corredor Férreo Norte del Valle – Buenaventura</title>
+  <meta name="description" content="Evaluación financiera del Corredor Férreo Logístico de Exportación Norte del Valle – Buenaventura: 350 km, 4 plataformas y un flujo de caja a 30 años.">
+  <meta name="theme-color" content="#f5f2eb">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <a class="saltar" href="#fases">Saltar a las fases</a>
+  <a class="saltar" href="#contexto">Saltar al contenido</a>
 
   <header class="barra" data-barra>
-    <a class="barra__marca" href="#inicio" data-titulo-corto></a>
-    <nav class="barra__fases" aria-label="Fases del proyecto" data-nav></nav>
-    <button class="boton boton--fantasma" type="button" data-modo aria-pressed="false">
+    <a class="marca" href="#inicio" aria-label="Inicio">
+      <img src="assets/logo.svg" alt="" width="36" height="36">
+      <span class="marca__txt"><strong>Corredor Férreo</strong><small>Norte del Valle · Buenaventura</small></span>
+    </a>
+    <nav class="capitulos" aria-label="Capítulos" data-nav></nav>
+    <button class="boton boton--fantasma" type="button" data-modo aria-pressed="false" title="Modo presentación (P)">
       <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="10" rx="1.5"/><path d="M7 17h6M10 14v3"/></svg>
       <span>Presentar</span>
     </button>
@@ -25,28 +29,250 @@
   </header>
 
   <main>
-    <section class="portada" id="inicio" data-pantalla>
-      <p class="aviso" data-aviso hidden>Contenido provisional</p>
-      <div class="portada__texto">
-        <p class="portada__meta" data-asignatura></p>
-        <h1 class="portada__titulo" data-titulo></h1>
-        <p class="portada__resumen" data-resumen></p>
-        <p class="portada__equipo" data-equipo></p>
+    <!-- 01 · INICIO -->
+    <section class="cap cap--inicio" id="inicio" data-cap="Inicio">
+      <div class="inicio__texto">
+        <p class="inicio__meta">Evaluación financiera de proyectos · Universidad del Valle, sede Zarzal · 2026</p>
+        <h1 class="inicio__titulo">Del camión al tren: <span>350 km</span> entre el Valle y el Pacífico</h1>
+        <p class="inicio__lead">Rehabilitamos el corredor férreo Zarzal – Buenaventura con cuatro plataformas logísticas para mover la carga de exportación e importación del Valle del Cauca por tren, más barata y sin la fila de camiones en el puerto.</p>
+        <div class="inicio__acciones">
+          <a class="boton boton--primario" href="#evaluacion">Ver los resultados financieros
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M11 6l4 4-4 4"/></svg></a>
+          <button class="boton" type="button" data-resumen-abrir>Resumen ejecutivo</button>
+        </div>
+        <dl class="cifras" data-cifras>
+          <div><dt>Inversión total</dt><dd data-cuenta="1.89" data-dec="2" data-pre="$" data-suf=" billones">$1,89 billones</dd></div>
+          <div><dt>Carga en el año 10</dt><dd data-cuenta="4" data-suf=" millones de t">4 millones de t</dd></div>
+          <div><dt>Ahorro por tonelada</dt><dd data-cuenta="29" data-suf=" %">29 %</dd></div>
+        </dl>
       </div>
-      <ol class="mapa" data-mapa aria-label="Recorrido por las fases"></ol>
-      <p class="portada__pista">Pulsa <kbd>P</kbd> para el modo presentación y usa las flechas para avanzar.</p>
+      <figure class="mapa" data-mapa aria-label="Mapa esquemático del corredor férreo"></figure>
     </section>
 
-    <div id="fases" data-fases></div>
+    <!-- 02 · CONTEXTO Y MERCADO -->
+    <section class="cap" id="contexto" data-cap="Mercado">
+      <header class="cap__cabeza">
+        <p class="cap__num" aria-hidden="true">02</p>
+        <h2>Una sola carretera lleva al puerto que mueve el 60 % del comercio exterior del país</h2>
+        <p class="cap__lead">La vía Buga – Buenaventura cruza la cordillera Occidental con congestión, accidentes y cierres por derrumbes. Mientras tanto, el ferrocarril que ya existe casi no se usa.</p>
+      </header>
+      <div class="problema">
+        <article class="dato"><p class="dato__cifra"><span data-cuenta="60">60</span> %</p><p>de las mercancías de comercio exterior de Colombia pasa por Buenaventura.</p></article>
+        <article class="dato"><p class="dato__cifra"><span data-cuenta="36">36</span> %</p><p>de los 3.533 km de red férrea nacional está en operación.</p></article>
+        <article class="dato"><p class="dato__cifra">&gt; <span data-cuenta="70">70</span> %</p><p>de la inversión histórica en transporte se fue a carreteras, frente a menos del 15 % al tren.</p></article>
+      </div>
+
+      <div class="bloque">
+        <div class="bloque__texto">
+          <h3>La demanda crece de 1,2 a 4 millones de toneladas</h3>
+          <p>El 45 % es carga de exportación (azúcar, agroindustria, manufactura) y el 55 % importación (granos, insumos). Mueve el año para ver cuántos camiones salen de la vía al mar.</p>
+          <div class="anio-control">
+            <label for="anio-demanda">Año de operación</label>
+            <input id="anio-demanda" type="range" min="2033" max="2045" step="1" value="2037" data-anio-demanda>
+            <output data-anio-salida>2037</output>
+          </div>
+          <dl class="mini">
+            <div><dt>Toneladas</dt><dd data-d-ton></dd></div>
+            <div><dt>Camiones menos por día</dt><dd data-d-cam></dd></div>
+            <div><dt>Trenes cargados por día</dt><dd data-d-tren></dd></div>
+          </dl>
+        </div>
+        <div class="grafico" data-graf-demanda></div>
+      </div>
+
+      <div class="bloque bloque--inv">
+        <div class="bloque__texto">
+          <h3>Mover una tonelada en tren cuesta 29 % menos</h3>
+          <p>Y aunque el tren es más lento en el recorrido, el contenedor llega al puerto ya inspeccionado en la plataforma: el tiempo total baja a menos de la mitad.</p>
+        </div>
+        <div class="versus" data-versus>
+          <div class="versus__tabs" role="tablist" aria-label="Comparar">
+            <button type="button" role="tab" aria-selected="true" data-vs="costo">Costo por tonelada</button>
+            <button type="button" role="tab" aria-selected="false" data-vs="tiempo">Tiempo al puerto</button>
+          </div>
+          <div class="versus__filas" data-vs-filas></div>
+          <p class="versus__nota" data-vs-nota></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · FACTIBILIDAD -->
+    <section class="cap" id="factibilidad" data-cap="Factibilidad">
+      <header class="cap__cabeza">
+        <p class="cap__num" aria-hidden="true">03</p>
+        <h2>Tres tramos, cuatro plataformas y una flota para 4 millones de toneladas</h2>
+        <p class="cap__lead">Se conserva la trocha existente de 914 mm. La obra empieza por la cordillera, el tramo más difícil, porque conecta directamente con el puerto.</p>
+      </header>
+
+      <div class="linea" data-linea></div>
+
+      <div class="bloque">
+        <div class="bloque__texto">
+          <h3>Plataformas logísticas camión – tren</h3>
+          <p>En cada plataforma el camión deja el contenedor, la DIAN lo inspecciona y una grúa lo sube al tren. Operan 24 horas en tres turnos.</p>
+          <div class="pestanas" role="tablist" aria-label="Plataforma" data-plat-tabs></div>
+        </div>
+        <div class="plat" data-plat></div>
+      </div>
+
+      <div class="bloque bloque--inv">
+        <div class="bloque__texto">
+          <h3>Un tren de 500 metros lleva lo que 25 tractomulas</h3>
+          <p>Cada tren tiene 1 locomotora y 30 vagones de unas 25 t. La flota completa son 12 locomotoras diésel y 300 vagones plataforma, con taller propio en Palmira.</p>
+          <dl class="mini">
+            <div><dt>Locomotoras</dt><dd>12</dd></div>
+            <div><dt>Vagones</dt><dd>300</dd></div>
+            <div><dt>Empleos directos</dt><dd>427</dd></div>
+          </dl>
+        </div>
+        <div class="tren" data-tren aria-label="Ilustración de un tren de 30 vagones"></div>
+      </div>
+
+      <div class="requisitos">
+        <h3>Requisitos legales y ambientales previstos</h3>
+        <div class="requisitos__lista" data-requisitos></div>
+        <p class="nota">Requisitos identificados para la puesta en marcha; no son permisos obtenidos.</p>
+      </div>
+    </section>
+
+    <!-- 04 · INVERSIÓN -->
+    <section class="cap" id="inversion" data-cap="Inversión">
+      <header class="cap__cabeza">
+        <p class="cap__num" aria-hidden="true">04</p>
+        <h2>La inversión que hace posible el corredor</h2>
+        <p class="cap__lead">Pesos constantes de 2026. La obra civil es el 58 % de la inversión en activos y el tramo de cordillera es el rubro con más incertidumbre, cubierto en parte por una contingencia del 10 %.</p>
+      </header>
+      <div class="inversion">
+        <div class="inversion__total">
+          <p class="etq">Inversión total requerida</p>
+          <p class="gigante">$<span data-cuenta="1886883" data-miles>1.886.883</span><small> millones</small></p>
+          <p>CAPEX de $1.857.902 millones más $28.980 millones de capital de trabajo (3 meses de operación).</p>
+        </div>
+        <div class="capex" data-capex></div>
+      </div>
+
+      <div class="bloque">
+        <div class="bloque__texto">
+          <h3>Una Asociación Público-Privada</h3>
+          <p>La Nación (55 %) y el territorio (5 %) aportan el 60 % de la inversión. El socio privado pone el 40 % y el capital de trabajo, construye por tramos entre 2030 y 2032 y opera el corredor.</p>
+          <div class="pestanas" role="tablist" aria-label="Vista de la financiación" data-fin-tabs>
+            <button type="button" role="tab" aria-selected="true" data-fin="fuentes">Quién pone el dinero</button>
+            <button type="button" role="tab" aria-selected="false" data-fin="obra">Cuándo se invierte</button>
+          </div>
+        </div>
+        <div class="grafico" data-graf-fin></div>
+      </div>
+    </section>
+
+    <!-- 05 · EVALUACIÓN FINANCIERA -->
+    <section class="cap" id="evaluacion" data-cap="Flujo de caja">
+      <header class="cap__cabeza">
+        <p class="cap__num" aria-hidden="true">05</p>
+        <h2>Flujo de caja a 30 años, de 2030 a 2059</h2>
+        <p class="cap__lead">Tres años de construcción y 27 de operación. Pasa el cursor por cualquier año para ver sus cifras.</p>
+      </header>
+
+      <div class="tabs-grandes" role="tablist" aria-label="Vista del flujo de caja" data-ev-tabs>
+        <button type="button" role="tab" aria-selected="true" data-ev="operacion">Resultados operativos</button>
+        <button type="button" role="tab" aria-selected="false" data-ev="flujo">Flujo y recuperación</button>
+        <button type="button" role="tab" aria-selected="false" data-ev="rentabilidad">Rentabilidad</button>
+        <button type="button" role="tab" aria-selected="false" data-ev="tio">Tasa exigida (TIO)</button>
+      </div>
+
+      <div class="ev" data-ev-panel="operacion">
+        <div class="kpis" data-kpis-op></div>
+        <div class="grafico grafico--ancho" data-graf-op></div>
+        <p class="lectura" data-lectura-op></p>
+      </div>
+
+      <div class="ev" data-ev-panel="flujo" hidden>
+        <div class="ev__barra">
+          <div class="segmento" role="tablist" aria-label="Flujo" data-flujo-tabs>
+            <button type="button" role="tab" aria-selected="true" data-flujo="proyecto">Proyecto (100 % de la inversión)</button>
+            <button type="button" role="tab" aria-selected="false" data-flujo="privado">Inversionista privado (APP)</button>
+          </div>
+          <div class="segmento segmento--sm" role="tablist" aria-label="Escala" data-flujo-modo>
+            <button type="button" role="tab" aria-selected="true" data-modo-f="anual">Anual</button>
+            <button type="button" role="tab" aria-selected="false" data-modo-f="acumulado">Acumulado</button>
+          </div>
+        </div>
+        <div class="grafico grafico--ancho" data-graf-flujo></div>
+        <p class="lectura" data-lectura-flujo></p>
+      </div>
+
+      <div class="ev" data-ev-panel="rentabilidad" hidden>
+        <div class="rent" data-rent></div>
+      </div>
+
+      <div class="ev" data-ev-panel="tio" hidden>
+        <div class="tio" data-tio></div>
+      </div>
+    </section>
+
+    <!-- 06 · SIMULADOR -->
+    <section class="cap" id="sensibilidad" data-cap="Simulador">
+      <header class="cap__cabeza">
+        <p class="cap__num" aria-hidden="true">06</p>
+        <h2>¿Qué tendría que cambiar para que el socio privado gane el 11,22 %?</h2>
+        <p class="cap__lead">Este simulador recalcula los 30 años del flujo de caja con las mismas fórmulas del modelo en Excel. Mueve una variable o elige un escenario.</p>
+      </header>
+      <div class="sim" data-sim></div>
+      <div class="bloque">
+        <div class="bloque__texto">
+          <h3>TIR del privado según tarifa y demanda</h3>
+          <p>Las 30 combinaciones del análisis de sensibilidad. Las celdas en verde superan la TIO de 11,22 %. Toca una celda para llevarla al simulador.</p>
+        </div>
+        <div class="calor" data-calor></div>
+      </div>
+    </section>
+
+    <!-- 07 · PROCESO -->
+    <section class="cap" id="proceso" data-cap="Proceso">
+      <header class="cap__cabeza">
+        <p class="cap__num" aria-hidden="true">07</p>
+        <h2>Once sprints semanales, 36 de 41 actividades</h2>
+        <p class="cap__lead">Trabajamos con un esquema ágil adaptado de Scrum, del 26 de septiembre al 11 de diciembre de 2026. Elige un sprint para ver qué se hizo y qué se concluyó.</p>
+      </header>
+      <div class="sprints" data-sprints></div>
+    </section>
+
+    <!-- 08 · IMPACTOS -->
+    <section class="cap" id="impactos" data-cap="Impactos">
+      <header class="cap__cabeza">
+        <p class="cap__num" aria-hidden="true">08</p>
+        <h2>Rentable para la sociedad, no como negocio 100 % privado</h2>
+        <p class="cap__lead">Esa diferencia es la razón de ser del esquema APP: el retorno para el país es mayor que el retorno financiero del operador.</p>
+      </header>
+      <div class="impactos" data-impactos></div>
+      <div class="veredicto" data-veredicto></div>
+      <footer class="cierre">
+        <img src="assets/logo.svg" alt="" width="56" height="56">
+        <p class="cierre__frase">Menos camiones en la vía al mar. Más competitividad para el Valle.</p>
+        <p class="cierre__equipo"><span>Juan José Lugo Orozco</span> · <span>Oscar Eduardo Arenas Valencia</span> · <span>Ana Ximena Valencia Loaiza</span> · <span>Santiago López Jaramillo</span> · <span>Santiago García Peña</span></p>
+        <p class="nota">Cifras académicas estimadas a partir de fuentes públicas (ANI, DNP, CONPES y prensa) y supuestos del equipo. Pesos constantes de 2026.</p>
+      </footer>
+    </section>
   </main>
 
-  <footer class="pie">
-    <p data-pie></p>
-  </footer>
+  <nav class="pager" aria-label="Navegación por capítulos" data-pager>
+    <button type="button" class="pager__btn" data-prev aria-label="Capítulo anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg></button>
+    <span class="pager__txt" data-pager-txt aria-live="polite">01 / 08</span>
+    <button type="button" class="pager__btn" data-next aria-label="Capítulo siguiente"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button>
+  </nav>
 
-  <div class="contador" data-contador hidden aria-live="polite"></div>
+  <div class="tooltip" data-tooltip role="status" hidden></div>
 
-  <script src="js/contenido.js"></script>
+  <dialog class="resumen" data-resumen>
+    <form method="dialog" class="resumen__cab">
+      <h2>Resumen ejecutivo</h2>
+      <button class="cerrar" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+    </form>
+    <div data-resumen-cuerpo></div>
+  </dialog>
+
+  <script src="js/series.js"></script>
+  <script src="js/modelo.js"></script>
+  <script src="js/graficos.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

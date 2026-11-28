@@ -1,25 +1,28 @@
-# Proyecto universitario · web de presentación
+# Corredor Férreo Norte del Valle – Buenaventura · web de presentación
 
-Web interactiva para presentar el proyecto fase por fase. Es HTML, CSS y JavaScript sin dependencias: se abre directamente `index.html` en el navegador.
+Web interactiva para sustentar la evaluación financiera del Corredor Férreo Logístico de Exportación Norte del Valle – Buenaventura (Universidad del Valle, sede Zarzal, 2026). Es HTML, CSS y JavaScript sin dependencias: basta con abrir `index.html`.
 
-## Cambiar el contenido
+## Capítulos
 
-Todo el texto y los datos están en [`js/contenido.js`](js/contenido.js). Cada fase tiene un `tipo` que decide su bloque interactivo:
+1. **Inicio**: mapa del corredor con el tren en movimiento y las 4 plataformas.
+2. **Mercado**: el problema, la demanda año a año y tren frente a camión.
+3. **Factibilidad**: los 3 tramos, las plataformas, la flota y los requisitos legales.
+4. **Inversión**: desglose del CAPEX y estructura APP.
+5. **Flujo de caja**: resultados operativos, flujo y recuperación, rentabilidad y TIO.
+6. **Simulador**: recalcula los 30 años del flujo con cualquier supuesto.
+7. **Proceso**: los 11 sprints y sus actividades.
+8. **Impactos**: económico, social, ambiental y conclusión.
 
-| tipo | Qué muestra |
-| --- | --- |
-| `comparar` | Interruptor entre la situación actual y la situación con el proyecto |
-| `hallazgos` | Lista desplegable de hallazgos |
-| `diagrama` | Piezas de la solución; al pulsar una se ve su detalle |
-| `cronologia` | Línea de tiempo que se arrastra semana a semana |
-| `grafica` | Barras antes / después con varias métricas |
-| `objetivos` | Objetivos cumplidos y siguientes pasos |
+## De dónde salen los datos
 
-Pon `provisional: false` cuando el contenido sea el definitivo para quitar la etiqueta.
+- `js/series.js`: las series anuales de la hoja «Flujo de Caja» del Excel y las actividades del informe de sprints.
+- `js/modelo.js`: réplica de las fórmulas del Excel. Reproduce la TIR (3,12 % y 8,70 %), el VPN, la relación B/C, la recuperación y los casos del análisis de sensibilidad.
+
+Si cambian los supuestos del Excel, hay que regenerar `js/series.js` y revisar las constantes de `js/modelo.js`.
 
 ## Presentar
 
-Pulsa **P** (o el botón *Presentar*): pantalla completa, una fase por pantalla y flechas para avanzar. **Esc** sale.
+Pulsa **P** (o el botón *Presentar*) para pantalla completa; las flechas ← → pasan de capítulo y **Esc** sale.
 
 ## Skills de diseño
 

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Corredor Férreo Logístico">
+  <rect width="64" height="64" rx="16" fill="#0F2235"/>
+  <!-- sol del Pacífico sobre el horizonte -->
+  <path d="M22 26a10 10 0 0 1 20 0z" fill="#E0601F"/>
+  <!-- ola -->
+  <path d="M10 30c4-3 7-3 11 0s7 3 11 0 7-3 11 0 7 3 11 0" fill="none" stroke="#0A9A86" stroke-width="3" stroke-linecap="round"/>
+  <!-- rieles en perspectiva -->
+  <path d="M29.5 34 18 56M34.5 34 46 56" fill="none" stroke="#F5F2EB" stroke-width="3" stroke-linecap="round"/>
+  <!-- traviesas -->
+  <path d="M28 38.5h8M26 44h12M23.6 50h16.8" fill="none" stroke="#F5F2EB" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+</svg>
