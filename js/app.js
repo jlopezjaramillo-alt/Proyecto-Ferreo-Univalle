@@ -41,7 +41,57 @@
     });
   }, { passive: true });
 
-  const ir = (i) => { actual = Math.max(0, Math.min(caps.length - 1, i)); caps[actual].scrollIntoView({ behavior: reducido ? "auto" : "smooth", block: "start" }); };
+  /* Transición: un tren cruza la pantalla y, mientras la tapa, saltamos al capítulo */
+  const paso = h("div", { class: "paso", "aria-hidden": "true" });
+  const rotulo = h("div", { class: "paso__rotulo" });
+  const estela = h("div", { class: "paso__estela" });
+  [18, 31, 47, 63, 79, 88].forEach((y, k) => estela.append(h("i", { style: `top:${y}%;width:${[60, 85, 45, 95, 70, 55][k]}%` })));
+  const cuerpo = h("div", { class: "paso__cuerpo" }); cuerpo.append(estela);
+  const cabeza = h("div", { class: "paso__cabeza" }); cabeza.append(h("span", { class: "paso__vidrio" }));
+  const tren = h("div", { class: "paso__tren" }); tren.append(cuerpo, cabeza);
+  paso.append(tren, rotulo); document.body.append(paso);
+  let enPaso = false;
+  function pasarTren(destino, alCubrir) {
+    if (reducido || enPaso) { alCubrir(); return; }
+    enPaso = true;
+    const vw = innerWidth / 100, ANCHO = 210 * vw, D = 1150;
+    rotulo.innerHTML = "";
+    rotulo.append(h("small", { text: `Capítulo ${dos(caps.indexOf(destino) + 1)}` }), h("strong", { text: destino.dataset.cap }));
+    paso.classList.add("activo");
+    // x: borde izquierdo del tren. Entra con la nariz desde la izquierda y sale por la derecha.
+    const x0 = -ANCHO, xm = -50 * vw, x1 = 100 * vw + 40 * vw;
+    const easeIn = (u) => u * u * (1.6 - 0.6 * u), easeOut = (u) => 1 - easeIn(1 - u);
+    let t0 = null, saltado = false;
+    const marco = (t) => {
+      if (t0 === null) t0 = t;
+      const u = Math.min(1, (t - t0) / D);
+      const x = u < 0.5 ? x0 + (xm - x0) * easeIn(u / 0.5) : xm + (x1 - xm) * easeOut((u - 0.5) / 0.5);
+      tren.style.transform = `translate3d(${x}px,0,0)`;
+      // el rótulo solo se ve mientras el tren tapa toda la pantalla
+      const tapa = x <= 0 && x + 170 * vw >= innerWidth;
+      rotulo.style.opacity = tapa ? Math.min(1, Math.min(-x, x + 170 * vw - innerWidth) / (18 * vw)) : 0;
+      if (!saltado && u >= 0.5) { saltado = true; alCubrir(); }
+      if (u < 1) requestAnimationFrame(marco);
+      else { paso.classList.remove("activo"); tren.style.transform = ""; rotulo.style.opacity = 0; enPaso = false; }
+    };
+    tren.style.transform = `translate3d(${x0}px,0,0)`;
+    requestAnimationFrame(marco);
+  }
+  const ir = (i, conTren = true) => {
+    const j = Math.max(0, Math.min(caps.length - 1, i));
+    const destino = caps[j];
+    const saltar = () => { actual = j; destino.scrollIntoView({ behavior: "instant", block: "start" }); history.replaceState(null, "", "#" + destino.id); };
+    if (!conTren || j === actual) { actual = j; destino.scrollIntoView({ behavior: reducido ? "auto" : "smooth", block: "start" }); return; }
+    pasarTren(destino, saltar);
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.classList.contains("saltar")) return;
+    const destino = document.getElementById(a.getAttribute("href").slice(1));
+    if (!destino || !destino.matches("[data-cap]")) return;
+    e.preventDefault();
+    ir(caps.indexOf(destino));
+  });
   $("[data-prev]").addEventListener("click", () => ir(actual - 1));
   $("[data-next]").addEventListener("click", () => ir(actual + 1));
 
@@ -52,7 +102,7 @@
     $("span", botonModo).textContent = on ? "Salir" : "Presentar";
     if (on && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
     if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    ir(actual);
+    ir(actual, false);
   }
   botonModo.addEventListener("click", () => modo(!document.documentElement.classList.contains("presentando")));
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && document.documentElement.classList.contains("presentando")) modo(false); });
