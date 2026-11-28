@@ -2,7 +2,7 @@
 
 Web interactiva para sustentar la evaluación financiera del Corredor Férreo Logístico de Exportación Norte del Valle – Buenaventura (Universidad del Valle, sede Zarzal, 2026). Es HTML, CSS y JavaScript sin dependencias: basta con abrir `index.html`.
 
-**Ver en línea:** https://jlopezjaramillo-alt.github.io/proyecto-universitario-web/
+**Ver en línea:** https://jlopezjaramillo-alt.github.io/Proyecto-universitario-web/
 
 ## Capítulos
 
