@@ -165,10 +165,10 @@
     </section>
 
     <!-- 05 · EVALUACIÓN FINANCIERA -->
-    <section class="cap" id="evaluacion" data-cap="Flujo de caja">
+    <section class="cap" id="evaluacion" data-cap="Rentabilidad">
       <header class="cap__cabeza">
         <p class="cap__num" aria-hidden="true">05</p>
-        <h2>Flujo de caja a 30 años, de 2030 a 2059</h2>
+        <h2>Evaluación financiera: flujo de caja a 30 años, de 2030 a 2059</h2>
         <p class="cap__lead">Tres años de construcción y 27 de operación. Pasa el cursor por cualquier año para ver sus cifras.</p>
       </header>
 
@@ -177,6 +177,7 @@
         <button type="button" role="tab" aria-selected="false" data-ev="flujo">Flujo y recuperación</button>
         <button type="button" role="tab" aria-selected="false" data-ev="rentabilidad">Rentabilidad</button>
         <button type="button" role="tab" aria-selected="false" data-ev="tio">Tasa exigida (TIO)</button>
+        <button type="button" role="tab" aria-selected="false" data-ev="simulador">Simulador</button>
       </div>
 
       <div class="ev" data-ev-panel="operacion">
@@ -207,39 +208,24 @@
       <div class="ev" data-ev-panel="tio" hidden>
         <div class="tio" data-tio></div>
       </div>
-    </section>
 
-    <!-- 06 · SIMULADOR -->
-    <section class="cap" id="sensibilidad" data-cap="Simulador">
-      <header class="cap__cabeza">
-        <p class="cap__num" aria-hidden="true">06</p>
-        <h2>¿Qué tendría que cambiar para que el socio privado gane el 11,22 %?</h2>
-        <p class="cap__lead">Este simulador recalcula los 30 años del flujo de caja con las mismas fórmulas del modelo en Excel. Mueve una variable o elige un escenario.</p>
-      </header>
-      <div class="sim" data-sim></div>
-      <div class="bloque">
-        <div class="bloque__texto">
-          <h3>TIR del privado según tarifa y demanda</h3>
-          <p>Las 30 combinaciones del análisis de sensibilidad. Las celdas en verde superan la TIO de 11,22 %. Toca una celda para llevarla al simulador.</p>
+      <div class="ev" data-ev-panel="simulador" hidden>
+        <p class="lectura">¿Qué tendría que cambiar para que el socio privado gane el 11,22 %? El simulador recalcula los 30 años del flujo de caja con las mismas fórmulas del modelo en Excel. Mueve una variable o elige un escenario.</p>
+        <div class="sim" data-sim></div>
+        <div class="bloque">
+          <div class="bloque__texto">
+            <h3>TIR del privado según tarifa y demanda</h3>
+            <p>Las 30 combinaciones del análisis de sensibilidad. Las celdas en verde superan la TIO de 11,22 %. Toca una celda para llevarla al simulador.</p>
+          </div>
+          <div class="calor" data-calor></div>
         </div>
-        <div class="calor" data-calor></div>
       </div>
-    </section>
-
-    <!-- 07 · PROCESO -->
-    <section class="cap" id="proceso" data-cap="Proceso">
-      <header class="cap__cabeza">
-        <p class="cap__num" aria-hidden="true">07</p>
-        <h2>Once sprints semanales, 36 de 41 actividades</h2>
-        <p class="cap__lead">Trabajamos con un esquema ágil adaptado de Scrum, del 26 de septiembre al 11 de diciembre de 2026. Elige un sprint para ver qué se hizo y qué se concluyó.</p>
-      </header>
-      <div class="sprints" data-sprints></div>
     </section>
 
     <!-- 08 · IMPACTOS -->
     <section class="cap" id="impactos" data-cap="Impactos">
       <header class="cap__cabeza">
-        <p class="cap__num" aria-hidden="true">08</p>
+        <p class="cap__num" aria-hidden="true">06</p>
         <h2>Rentable para la sociedad, no como negocio 100 % privado</h2>
         <p class="cap__lead">Esa diferencia es la razón de ser del esquema APP: el retorno para el país es mayor que el retorno financiero del operador.</p>
       </header>
@@ -256,7 +242,7 @@
 
   <nav class="pager" aria-label="Navegación por capítulos" data-pager>
     <button type="button" class="pager__btn" data-prev aria-label="Capítulo anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg></button>
-    <span class="pager__txt" data-pager-txt aria-live="polite">01 / 08</span>
+    <span class="pager__txt" data-pager-txt aria-live="polite">01 / 06</span>
     <button type="button" class="pager__btn" data-next aria-label="Capítulo siguiente"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button>
   </nav>
 

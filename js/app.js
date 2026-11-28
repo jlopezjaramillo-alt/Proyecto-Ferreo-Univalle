@@ -672,7 +672,7 @@
       return [`rgb(${c})`, lum < 150 ? "#fff" : "#0F2235"];
     };
     const tabla = h("table", {},
-      h("caption", { text: "TIR real del inversionista privado a 30 años con aporte público del 60 %. Fuente: análisis de sensibilidad, sprint 10." }),
+      h("caption", { text: "TIR real del inversionista privado a 30 años con aporte público del 60 %. Fuente: análisis de sensibilidad del modelo financiero." }),
       h("thead", {}, h("tr", {}, h("th", { text: "Demanda \\ Tarifa" }), tarifas.map((t) => h("th", { scope: "col", text: "$" + num(t / 1000) + " mil" })))),
       h("tbody", {}, dem.map((d, i) => h("tr", {}, h("th", { scope: "row", text: num(d * 100) + " %" + (d === 1 ? " (base)" : "") }),
         tarifas.map((t, j) => {
@@ -680,47 +680,10 @@
           return h("td", {}, h("button", {
             type: "button", class: d === 1 && t === 85000 ? "base" : "", style: `--c:${c};--t:${tc}`,
             "aria-label": `Demanda ${num(d * 100)} %, tarifa $${num(t)}: TIR ${num(T[i][j], 1)} %`,
-            onclick: () => { window.simAplicar({ tarifa: t, demanda: d, capex: 1, costos: 1, publico: 0.6 }, ""); $("[data-sim]").scrollIntoView({ behavior: reducido ? "auto" : "smooth", block: "center" }); },
+            onclick: () => { window.simAplicar({ tarifa: t, demanda: d, capex: 1, costos: 1, publico: 0.6 }, ""); $("[data-sim]").scrollIntoView({ behavior: reducido ? "auto" : "smooth", block: "start" }); },
           }, num(T[i][j], 1) + " %"));
         })))));
     $("[data-calor]").append(tabla);
-  })();
-
-  /* =====================================================================
-     07 · PROCESO
-     ===================================================================== */
-  (function sprints() {
-    const SP = window.SPRINTS;
-    const cont = $("[data-sprints]");
-    const colEtapa = { "Iniciación": C.violeta, "Planificación": C.azul, "Ejecución": C.naranja };
-    const fila = h("div", { class: "sp-fila", role: "group", "aria-label": "Sprints" });
-    const det = h("div", { class: "sp-detalle", "aria-live": "polite" });
-    const bts = SP.map((sp, i) => {
-      const b = h("button", { type: "button", class: "sp-btn", "aria-pressed": "false", onclick: () => elegir(i) },
-        h("small", { text: "Sprint" }), h("b", { text: sp.n }),
-        h("span", { class: "sp-puntos", "aria-hidden": "true" }, sp.acts.map(() => h("i", { style: `--c:${colEtapa[sp.etapa]}` }))));
-      fila.append(b); return b;
-    });
-    const hechas = SP.reduce((a, s) => a + s.acts.length, 0);
-    const pista = h("div", { class: "avance__pista", "aria-hidden": "true" });
-    for (let k = 0; k < 41; k++) pista.append(h("i", { class: k < hechas ? "hecha" : "" }));
-    cont.append(
-      h("div", { class: "etapas", "aria-hidden": "true" },
-        h("div", { style: `--c:${C.violeta}`, text: "Iniciación" }), h("div", { style: `--c:${C.azul}`, text: "Planificación" }), h("div", { style: `--c:${C.naranja}`, text: "Ejecución" })),
-      fila,
-      h("div", { class: "avance" }, h("div", { class: "avance__txt" }, h("span", { text: `${hechas} de 41 actividades terminadas` }), h("span", { text: "Sprint 12: ensayo, sustentación y entrega final" })), pista),
-      det);
-    function elegir(i) {
-      const sp = SP[i];
-      bts.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
-      det.replaceChildren(
-        h("div", { class: "sp-detalle__cab" }, h("h3", { text: `Sprint ${sp.n} · ${sp.etapa}` }), h("span", { text: sp.fechas + " de 2026" })),
-        h("div", { class: "acts entra" }, sp.acts.map((a) => h("article", { class: "act" },
-          h("span", { class: "act__id", text: a.id }), h("h4", { text: a.titulo }), h("span", { class: "act__fechas", text: a.fechas }),
-          a.conclusion ? h("p", { text: a.conclusion }) : null,
-          a.entregable ? h("p", { class: "act__ent" }, h("b", { text: "Entregable: " }), a.entregable) : null))));
-    }
-    elegir(8);
   })();
 
   /* =====================================================================
