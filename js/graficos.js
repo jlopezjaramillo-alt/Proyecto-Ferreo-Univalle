@@ -32,14 +32,20 @@ window.U = (() => {
   /* ---------- Formato (es-CO) ---------- */
   const nf = (d = 0) => new Intl.NumberFormat("es-CO", { minimumFractionDigits: d, maximumFractionDigits: d });
   const num = (v, d = 0) => nf(d).format(v).replace(/ /g, " ");
-  // v en miles de millones → "$391.000 millones"
+  // v en miles de millones. Desde 1.000 miles de millones (un billón) la cifra se expresa en billones.
+  const billones = (v, d = 2) => (v < 0 ? "−" : "") + "$" + num(Math.abs(v) / 1000, d) + " billones";
   const millones = (v, conSigno = false) => {
     const m = Math.round(v * 1000);
-    const txt = "$" + num(Math.abs(m)) + " millones";
+    const txt = Math.abs(m) >= 1e6 ? billones(Math.abs(v)) : "$" + num(Math.abs(m)) + " millones";
     return (m < 0 ? "−" : conSigno && m > 0 ? "+" : "") + txt;
   };
-  const millonesCorto = (v) => { const m = Math.round(v * 1000); return (m < 0 ? "−" : "") + "$" + num(Math.abs(m)) + " M"; };
-  const billones = (v, d = 2) => (v < 0 ? "−" : "") + "$" + num(Math.abs(v) / 1000, d) + " billones";
+  const millonesCorto = (v) => {
+    const m = Math.round(v * 1000);
+    if (Math.abs(m) >= 1e6) return billones(v);
+    return (m < 0 ? "−" : "") + "$" + num(Math.abs(m)) + " M";
+  };
+  // Eje Y en miles de millones: si el rango llega al billón, todo el eje va en billones.
+  const ejeMM = (max) => (v) => Math.abs(max) >= 1000 ? (v === 0 ? "0" : num(v / 1000, 1) + " bill.") : num(v) + " mil M";
   const pct = (v, d = 1) => (Number.isFinite(v) ? (v < 0 ? "−" : "") + num(Math.abs(v * 100), d) + " %" : "—");
 
   /* ---------- Tooltip ---------- */
@@ -235,5 +241,5 @@ window.U = (() => {
     input.style.setProperty("--p", p + "%");
   };
 
-  return { $, $$, h, s, svgDe, num, millones, millonesCorto, billones, pct, mostrarTip, ocultarTip, filaTip, grafico, contar, reducido, rangoPct, barra };
+  return { $, $$, h, s, svgDe, num, millones, millonesCorto, billones, ejeMM, pct, mostrarTip, ocultarTip, filaTip, grafico, contar, reducido, rangoPct, barra };
 })();
