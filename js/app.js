@@ -1,5 +1,5 @@
 (() => {
-  const { $, $$, h, s, svgDe, num, millones, millonesCorto, billones, pct, mostrarTip, ocultarTip, filaTip, grafico, contar, reducido, rangoPct } = window.U;
+  const { $, $$, h, s, svgDe, num, millones, millonesCorto, billones, ejeMM, pct, mostrarTip, ocultarTip, filaTip, grafico, contar, reducido, rangoPct } = window.U;
   const S = window.SERIES, M = window.MODELO;
   const C = { naranja: "#E0601F", azul: "#3A64A8", verde: "#0A9A86", rojo: "#D2491B", ocre: "#B7860B", violeta: "#8B5CC0", gris: "#7D776B", tinta: "#0F2235" };
   const OP = S.anios.map((a, i) => i).filter((i) => i >= 3); // índices de los años de operación
@@ -472,10 +472,10 @@
         x: ["Nación", "Territorio", "Deuda privada", "Capital privado"],
         series: [{ nombre: "", tipo: "barra", color: C.azul, colorPor: (v, i) => (i < 2 ? C.azul : C.naranja), valores: [1021.85, 92.9, 463.0, 309.1] }],
         leyenda: [{ nombre: "Aporte público · 60 % del CAPEX", color: C.azul }, { nombre: "Socio privado · 40 % + capital de trabajo", color: C.naranja }],
-        fmtY: (v) => num(v * 1000 / 1000) + " mil M", margenIzq: 64, relleno: 0.55,
+        fmtY: ejeMM(1021.85), margenIzq: 64, relleno: 0.55,
         anotaciones: [{ i: 0, v: 1021.85, texto: "$1,02 billones" }, { i: 1, v: 92.9, texto: "$92.900 M" }, { i: 2, v: 463, texto: "$463.000 M" }, { i: 3, v: 309.1, texto: "$309.100 M" }],
         tip: (i) => [
-          `<strong>Nación · 55 %</strong>Aporte con vigencias futuras.${filaTip(C.azul, "Monto", "$1.021.850 M")}`,
+          `<strong>Nación · 55 %</strong>Aporte con vigencias futuras.${filaTip(C.azul, "Monto", "$1,02 billones")}`,
           `<strong>Territorio · 5 %</strong>Departamento y municipios.${filaTip(C.azul, "Monto", "$92.900 M")}`,
           `<strong>Deuda del privado</strong>Crédito de largo plazo.${filaTip(C.naranja, "Monto", "$463.000 M")}`,
           `<strong>Capital del privado</strong>Recursos propios del socio.${filaTip(C.naranja, "Monto", "$309.100 M")}`][i],
@@ -572,7 +572,7 @@
       };
       const cfgTodo = {
         titulo: "Flujo de caja 2030–2059", x: S.anios, ...cfg,
-        fmtY: (v) => num(v) + " mil M", margenIzq: 70,
+        fmtY: ejeMM(Math.max(...(modoF === "anual" ? f : ac).map(Math.abs))), margenIzq: 70,
         tip: (i) => `<strong>${S.anios[i]}${i < 3 ? " · construcción" : ""}</strong>${filaTip(f[i] < 0 ? C.rojo : C.verde, "Flujo del año", millonesCorto(f[i]))}${filaTip(C.tinta, "Acumulado", millonesCorto(ac[i]))}`,
       };
       g ? g.actualizar(cfgTodo) : (g = grafico(cont, cfgTodo));
@@ -760,7 +760,7 @@
   (function resumen() {
     const dlg = $("[data-resumen]"), cuerpo = $("[data-resumen-cuerpo]");
     const filas = [
-      ["Inversión total", "$1.886.883 millones"],
+      ["Inversión total", "$1,89 billones"],
       ["Construcción", "2030 – 2032, en 3 tramos"],
       ["Demanda", "1,2 Mt (2033) → 4,0 Mt (2042)"],
       ["Ingreso por tonelada", "$97.750 (tarifa + 15 % de plataforma)"],
