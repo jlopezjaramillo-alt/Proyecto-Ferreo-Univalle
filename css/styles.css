@@ -630,3 +630,11 @@ html.presentando { scroll-snap-type: y proximity; }
 }
 .paso__rotulo small { font: 700 clamp(0.85rem, 1.4vw, 1.05rem)/1 var(--texto); letter-spacing: 0.16em; text-transform: uppercase; color: var(--naranja); }
 .paso__rotulo strong { font-weight: 800; font-size: clamp(2.4rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -0.02em; }
+
+/* Video del proyecto */
+.boton svg path[d^="M7 5.5"] { fill: currentColor; stroke: none; }
+.video { width: min(1000px, calc(100% - 32px)); overflow: hidden; }
+.video__marco { aspect-ratio: 16 / 9; background: var(--tinta); }
+.video__marco iframe { width: 100%; height: 100%; border: 0; display: block; }
+.video__pie { padding: 12px 24px 16px; font-size: 0.95rem; }
+.video__pie a { color: var(--naranja-txt); font-weight: 700; }

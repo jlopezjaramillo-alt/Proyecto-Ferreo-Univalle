@@ -38,6 +38,8 @@
         <div class="inicio__acciones">
           <a class="boton boton--primario" href="#evaluacion">Ver los resultados financieros
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M11 6l4 4-4 4"/></svg></a>
+          <button class="boton" type="button" data-video-abrir>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.5v9l7.5-4.5z"/></svg>Ver video</button>
           <button class="boton" type="button" data-resumen-abrir>Resumen ejecutivo</button>
         </div>
         <dl class="cifras" data-cifras>
@@ -254,6 +256,15 @@
       <button class="cerrar" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
     </form>
     <div data-resumen-cuerpo></div>
+  </dialog>
+
+  <dialog class="resumen video" data-video>
+    <form method="dialog" class="resumen__cab">
+      <h2>Video del proyecto</h2>
+      <button class="cerrar" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+    </form>
+    <div class="video__marco" data-video-marco></div>
+    <p class="video__pie"><a href="https://drive.google.com/file/d/1CtrS8-2Zi1TjC6z4X_jGslNcrqHZir3-/view" target="_blank" rel="noopener">Abrir en Google Drive</a></p>
   </dialog>
 
   <script src="js/series.js"></script>
