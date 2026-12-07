@@ -108,7 +108,7 @@
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && document.documentElement.classList.contains("presentando")) modo(false); });
   addEventListener("keydown", (e) => {
     if (e.target.matches("input, textarea, select") || e.metaKey || e.ctrlKey || e.altKey) return;
-    if ($("[data-resumen]").open) return;
+    if ($("[data-resumen]").open || $("[data-video]").open) return;
     const pres = document.documentElement.classList.contains("presentando");
     if (e.key === "p" || e.key === "P") { modo(!pres); e.preventDefault(); return; }
     if (!pres) return;
@@ -776,6 +776,19 @@
       h("table", {}, h("thead", {}, h("tr", {}, h("th", { text: "Indicador" }), h("th", { text: "Valor" }))), h("tbody", {}, filas.map(([a, b]) => h("tr", {}, h("td", { text: a }), h("td", { text: b }))))),
       h("p", { class: "nota", text: "El proyecto es rentable para la sociedad pero no como negocio 100 % privado; por eso se estructura como APP con aportes públicos." }));
     $$("[data-resumen-abrir]").forEach((b) => b.addEventListener("click", () => dlg.showModal()));
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  })();
+
+  /* Video del proyecto (Google Drive): el iframe se crea al abrir y se quita al cerrar para que deje de sonar */
+  (function video() {
+    const dlg = $("[data-video]"), marco = $("[data-video-marco]");
+    const SRC = "https://drive.google.com/file/d/1CtrS8-2Zi1TjC6z4X_jGslNcrqHZir3-/preview";
+    $$("[data-video-abrir]").forEach((b) => b.addEventListener("click", () => {
+      marco.innerHTML = "";
+      marco.append(h("iframe", { src: SRC, title: "Video del Corredor Férreo Zarzal – Buenaventura", allow: "autoplay; fullscreen", allowfullscreen: true }));
+      dlg.showModal();
+    }));
+    dlg.addEventListener("close", () => { marco.innerHTML = ""; });
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   })();
 })();
